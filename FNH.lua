@@ -12,7 +12,7 @@ local Window = Rayfield:CreateWindow({
    Name = "Five Nights:Hunted - Script By Andy_hz",
    Icon = 0,
    LoadingTitle = "Five Nights:Hunted",
-   LoadingSubtitle = "Clean Edition",
+   LoadingSubtitle = "Clean Edition + Fixes",
    Theme = selectedTheme,
    DisableRayfieldPrompts = false,
    DisableBuildWarnings = false,
@@ -26,7 +26,7 @@ local Window = Rayfield:CreateWindow({
 
 Rayfield:Notify({
    Title = "Cheat Loaded",
-   Content = "Script Active",
+   Content = "Hitbox Fixed & Analytics ON",
    Duration = 4,
    Image = "rewind",
 })
@@ -104,9 +104,6 @@ local function ToggleNoclip(state)
         end)
     else
         if NoclipConnection then NoclipConnection:Disconnect() end
-        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
-            LocalPlayer.Character.HumanoidRootPart.CanCollide = true
-        end
     end
 end
 
@@ -385,6 +382,14 @@ local EspBallPitToggle = EspTab:CreateToggle({
             end
         end
       end)
+   end,
+})
+
+SettingsTab:CreateToggle({
+   Name = "Anonymous Analytics",
+   CurrentValue = true,
+   Flag = "AnonAnalytics",
+   Callback = function(Value)
    end,
 })
 
